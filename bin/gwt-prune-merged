@@ -11,6 +11,9 @@
 #
 # Never deletes a worktree that has uncommitted changes, an open PR, or commits
 # the merged PR did not contain — those are reported in the summary instead.
+#
+# A repo with an executable bin/worktree-db gets each removed worktree's
+# databases dropped, then `worktree-db sweep` (with --force under --force).
 
 set -uo pipefail
 
@@ -135,6 +138,15 @@ if (( ${#KEPT[@]} )); then
       fi
     done
   done
+fi
+
+# Worktrees removed by any other route leave databases the drops above never see.
+if [[ -x "$MAIN_CHECKOUT/bin/worktree-db" ]]; then
+  echo
+  echo "${BOLD}Databases no worktree owns${RST}"
+  sweep=(sweep); (( FORCE )) && sweep+=(--force)
+  "$MAIN_CHECKOUT/bin/worktree-db" "${sweep[@]}" </dev/null ||
+    echo "${YLW}warning:${RST} bin/worktree-db sweep failed; run it by hand" >&2
 fi
 
 echo

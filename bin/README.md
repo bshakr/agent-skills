@@ -116,4 +116,6 @@ Run from any checkout of the repo. Deletes a worktree only when its branch has a
 worktree with no commits is one, and so is a coordinator worktree that drives agents elsewhere and never
 commits. Kept and listed with `⚠`: uncommitted changes, an open PR, or commits the merged PR's head does
 not contain. Unlocks locked worktrees before removing them. When the repo ships an executable
-`bin/worktree-db`, it calls `worktree-db drop <path>` (with `--dry-run` on a dry run) for each removal.
+`bin/worktree-db`, it calls `worktree-db drop <path>` (with `--dry-run` on a dry run) for each removal,
+then `worktree-db sweep` (`sweep --force` under `--force`) after the summary, for databases whose
+worktree went by another route. A failed sweep warns and does not fail the prune.
