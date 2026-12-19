@@ -31,7 +31,7 @@ Bass typed this topology at the start of six sessions. It is the default. Don't 
 - **Status line every ~10 minutes while agents run**, unprompted: what's running, what landed, what's next. Bass asking "how's it going?" is the failure.
 - **Publish artifacts at first usable state**, then republish to the SAME URL as the rest arrives. Never hold a gallery for the last shot.
 
-Subagents never spawn their own fan-out. Model and delegation policy live in `~/.claude/CLAUDE.md`; wave, merge, CI and screenshot-discipline rules in `~/.claude/rules/ritualpass-workflow.md`; multi-PR coordination in the `wave` skill. Follow them, don't restate them.
+Subagents never spawn their own fan-out. Model and delegation policy and the wave, merge, CI and screenshot rules live in the global instruction file (`~/.claude/CLAUDE.md` and the file it imports); multi-PR coordination in the `wave` skill. Follow them, don't restate them.
 
 ## Step 0: Version check (run first, every invocation)
 
@@ -132,7 +132,7 @@ Then claim it with `linear-start <TICKET-ID>`. It runs `linear issue start`, for
 linear issue show <TICKET-ID>
 ```
 
-Read the body, acceptance criteria, and any linked spec/plan docs (e.g. `docs/superpowers/plans/...`). If acceptance criteria are missing or scope is genuinely unclear, ask the user before writing code.
+Read the body, acceptance criteria, and any linked spec/plan docs (e.g. an ADR under `docs/adr/`). If acceptance criteria are missing or scope is genuinely unclear, ask the user before writing code.
 
 ## Step 2b — Verify the premise
 
