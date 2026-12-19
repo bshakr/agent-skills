@@ -24,17 +24,18 @@ findings, 8 fix rounds) which found real defects: secrets printed by
 | An epic split into subtickets sharing a worktree | this skill |
 | A fix round on a PR that already has a ledger | this skill, resume at the open task |
 
-This skill is the review half of `superpowers:subagent-driven-development`.
-Reuse that plugin's scripts rather than reimplementing them:
+Its helper scripts live in this skill's `scripts/` folder. They are copied
+unchanged from the MIT-licensed superpowers plugin (`scripts/LICENSE-superpowers`),
+so the skill works without that plugin installed:
 
 ```bash
-SDD=~/.claude/plugins/cache/claude-plugins-official/superpowers/6.3.0/skills/subagent-driven-development/scripts
+SDD=~/.claude/skills/review-ledger/scripts
 $SDD/sdd-workspace PLAN_FILE            # prints the per-plan artifact dir
 $SDD/task-brief PLAN_FILE N             # extracts task N's text to a file
 $SDD/review-package PLAN_FILE BASE HEAD # commit list + stat + diff -U10 to a file
 ```
 
-Version-pin drift: if that path is missing, `find ~/.claude/plugins -name task-brief`.
+The artifact dir is `<repo-root>/.superpowers/sdd/<plan-basename>/`, kept out of git.
 Diffs and briefs go to the reviewer as file paths. Nothing large enters your context.
 
 ## Step 0: workspace and ledger

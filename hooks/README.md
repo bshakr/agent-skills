@@ -26,7 +26,7 @@ because the symlink points at the repo.
 
 ### `pretool-agent.sh` (PreToolUse, matcher `Agent`)
 
-Enforces the Subagent and Model Policy in `~/.claude/CLAUDE.md`.
+Enforces the "Which model" rules in the global instruction file (`~/.claude/CLAUDE.md` and the file it imports).
 
 | Condition | Decision |
 |---|---|
